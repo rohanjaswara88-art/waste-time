@@ -1,0 +1,47 @@
+.expand {
+  position: relative;
+  z-index: 1;
+}
+.expand .scroll-expand {
+  position: relative;
+  z-index: 1;
+}
+/* the frame is lime until the chrome watch opens up over it */
+.expand .scroll-expand__frame {
+  background: radial-gradient(78% 72% at 50% 40%, #d9f77c 0%, #b8e63b 36%, #5f8012 76%, #1d2808 100%);
+}
+.expand .scroll-expand__media {
+  filter: drop-shadow(0 30px 40px rgba(10, 16, 2, 0.45));
+}
+.expand .scroll-expand__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-variation-settings: 'wdth' 92;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  color: var(--on-lime);
+  text-shadow: none;
+}
+.expand .scroll-expand__scrim {
+  background: linear-gradient(to top, rgba(8, 10, 4, 0.88), rgba(8, 10, 4, 0.05) 55%, rgba(8, 10, 4, 0.3));
+}
+.expand .scroll-expand__overlay {
+  align-items: flex-start;
+  justify-content: flex-end;
+  text-align: left;
+  padding: clamp(1.5rem, 5vw, 4.5rem);
+}
+.expand__copy {
+  display: grid;
+  gap: var(--s5);
+  justify-items: start;
+  max-width: min(46rem, 100%);
+  color: var(--bone);
+}
+.expand__kicker {
+  color: var(--lime);
+}
+.expand__title {
+  font-size: clamp(2.2rem, 1rem + 4.4vw, 5.4rem);
+  line-height: 0.95;
+}

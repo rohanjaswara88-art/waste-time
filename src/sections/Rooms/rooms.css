@@ -1,0 +1,179 @@
+.rooms {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(180deg, var(--void) 0%, var(--ink) 12%, var(--ink) 88%, var(--void) 100%);
+  padding: var(--s10) var(--gutter);
+}
+/* One GL context for all four rooms. It sits under the DOM; each room's View paints into its own rect. */
+.rooms__canvas {
+  position: fixed !important;
+  inset: 0;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 0;
+  pointer-events: none;
+}
+.rooms__inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max);
+  margin-inline: auto;
+  display: grid;
+  gap: var(--s9);
+}
+.room {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  align-items: center;
+  gap: var(--s6);
+  min-height: 92vh;
+}
+.room__panel {
+  grid-column: 1 / span 7;
+  grid-row: 1;
+}
+.room__text {
+  grid-column: 9 / span 4;
+  grid-row: 1;
+  display: grid;
+  gap: var(--s4);
+}
+.room--flip .room__panel {
+  grid-column: 6 / span 7;
+}
+.room--flip .room__text {
+  grid-column: 1 / span 4;
+}
+
+.room__stage {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  transform-origin: 50% 60%;
+}
+.room__view {
+  position: absolute;
+  inset: 0;
+}
+.room__frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 0; /* the GL view is rectangular, so the frame is too */
+  cursor: grab;
+  touch-action: pan-y;
+  outline-offset: 4px;
+}
+.room__frame:focus-visible {
+  outline: 2px solid var(--lime);
+}
+.room__ghost {
+  position: absolute;
+  left: 1.1rem;
+  bottom: -0.15em;
+  font-size: clamp(5rem, 3rem + 9vw, 12rem);
+  line-height: 1;
+  color: #0c0d0c;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+/* covers: each room opens in its own way */
+.shut {
+  position: absolute;
+  background: linear-gradient(135deg, #1d1f1b 0%, #151613 60%, #10110f 100%);
+  pointer-events: none;
+}
+.shut__numeral {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: clamp(8rem, 4rem + 14vw, 20rem);
+  color: var(--bone);
+  opacity: 0.1;
+}
+.shut--iris {
+  inset: 0;
+  --r: 0%;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 7%));
+  mask-image: radial-gradient(circle at 50% 50%, transparent var(--r), #000 calc(var(--r) + 7%));
+}
+.shut--half {
+  top: 0;
+  bottom: 0;
+  width: 50.2%;
+}
+.shut--l {
+  left: 0;
+  border-right: 1px solid rgba(201, 242, 87, 0.6);
+}
+.shut--r {
+  right: 0;
+  border-left: 1px solid rgba(201, 242, 87, 0.6);
+}
+.shut__seam {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--sand);
+  box-shadow: 0 0 24px rgba(201, 242, 87, 0.8);
+  opacity: 0;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+}
+.shut__blinds {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  pointer-events: none;
+}
+.shut--strip {
+  position: relative;
+  flex: 1;
+  border-right: 1px solid rgba(233, 241, 244, 0.06);
+}
+.shut--diagonal {
+  inset: 0;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+  background: linear-gradient(120deg, #1d1f1b 0%, #131411 55%, #232620 100%);
+}
+
+.room__name {
+  font-size: var(--fs-h2);
+  line-height: 0.92;
+}
+.room__line {
+  font-size: var(--fs-lead);
+  line-height: 1.25;
+  max-width: 28ch;
+  color: var(--bone-dim);
+}
+
+@media (max-width: 900px) {
+  .rooms {
+    padding-block: var(--s9);
+  }
+  .rooms__inner {
+    gap: var(--s8);
+  }
+  .room {
+    grid-template-columns: 1fr;
+    gap: var(--s5);
+  }
+  .room__panel,
+  .room--flip .room__panel {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .room__text,
+  .room--flip .room__text {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .room__stage {
+    aspect-ratio: 1 / 1.05;
+  }
+}

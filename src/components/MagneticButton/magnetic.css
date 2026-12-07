@@ -1,0 +1,108 @@
+.mag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s4);
+  margin: calc(var(--s4) * -1);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.mag__inner {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s3);
+  will-change: transform;
+}
+
+/* shared pill construction: a fill layer slides up from below on hover */
+.mag--ghost .mag__inner,
+.mag--solid .mag__inner,
+.mag--disc .mag__inner {
+  border-radius: 999px;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    color var(--t-med) var(--ease-out),
+    border-color var(--t-med) var(--ease-out),
+    scale var(--t-med) var(--ease-out);
+}
+.mag--ghost .mag__inner::before,
+.mag--solid .mag__inner::before,
+.mag--disc .mag__inner::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform var(--t-med) var(--ease-out);
+}
+.mag:hover .mag__inner::before,
+.mag:focus-visible .mag__inner::before {
+  transform: translateY(0);
+}
+
+.mag--ghost .mag__inner {
+  padding: 1.05rem 1.9rem;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+}
+.mag--ghost .mag__inner::before {
+  background: var(--lime);
+}
+.mag--ghost:hover .mag__inner,
+.mag--ghost:focus-visible .mag__inner {
+  color: var(--on-lime);
+  border-color: var(--lime);
+}
+
+.mag--solid .mag__inner {
+  padding: 1.05rem 1.9rem;
+  background: var(--lime);
+  color: var(--on-lime);
+}
+.mag--solid .mag__inner::before {
+  background: var(--void);
+}
+.mag--solid:hover .mag__inner,
+.mag--solid:focus-visible .mag__inner {
+  color: var(--lime);
+}
+
+/* the circular lime button from the Sapforce hero */
+.mag--disc {
+  padding: 0;
+  margin: 0;
+}
+.mag--disc .mag__inner {
+  width: clamp(5.8rem, 8.5vw, 8.2rem);
+  aspect-ratio: 1;
+  justify-content: center;
+  background: var(--lime);
+  color: var(--on-lime);
+}
+.mag--disc .mag__inner::before {
+  background: var(--void);
+}
+.mag--disc:hover .mag__inner,
+.mag--disc:focus-visible .mag__inner {
+  color: var(--lime);
+  scale: 1.08;
+}
+.disc__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+}
+
+.mag--bare .mag__inner {
+  transition: opacity var(--t-fast) ease;
+}
+.mag--bare:hover .mag__inner {
+  opacity: 0.55;
+}

@@ -1,0 +1,83 @@
+/* ───────────────────────── Design tokens ─────────────────────────
+   Chrome-and-acid palette: warm-neutral paper, coal darks and ONE acid lime.
+   Lime is the only saturated colour, so it always marks where to look
+   (the highlight word, the primary button, the vine, active states).          */
+:root {
+  /* dark surfaces */
+  --void: #0c0d0c;
+  --ink: #121312;
+  --ink-2: #1b1c1a;
+  --bone: #f1f2ee; /* light text on dark */
+  --bone-dim: rgba(241, 242, 238, 0.62);
+  --bone-faint: rgba(241, 242, 238, 0.14);
+  /* light surfaces */
+  --paper: #eceee8;
+  --paper-2: #e1e4dc;
+  --paper-ink: #0c0d0c;
+  --paper-dim: rgba(12, 13, 12, 0.6);
+  --paper-faint: rgba(12, 13, 12, 0.14);
+  /* chrome greys */
+  --sage: #aeb5ab;
+  --slate: #6b726a;
+  /* the one colour */
+  --lime: #c9f257;
+  --lime-deep: #a6d936;
+  --on-lime: #0b0f02;
+  --sand: var(--lime); /* legacy alias: the single focal colour */
+  --ember: var(--lime-deep);
+  --glass: var(--sage);
+  --indigo: var(--ink);
+  --teal: var(--ink);
+  --umber: var(--ink-2);
+
+  /* Typography */
+  --font-display: 'Bricolage Grotesque', 'Hanken Grotesk', system-ui, sans-serif;
+  --font-serif: 'Instrument Serif', 'Times New Roman', serif;
+  --font-body: 'Hanken Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'DM Mono', ui-monospace, 'SF Mono', Consolas, monospace;
+
+  --fs-micro: 0.6875rem; /* 11 – mono labels */
+  --fs-small: 0.875rem;
+  --fs-body: clamp(1rem, 0.95rem + 0.2vw, 1.1rem);
+  --fs-lead: clamp(1.15rem, 0.95rem + 0.8vw, 1.7rem);
+  --fs-h3: clamp(1.8rem, 1.2rem + 2vw, 3.2rem);
+  --fs-h2: clamp(2.4rem, 1.2rem + 4.4vw, 6rem);
+  --fs-h1: clamp(4rem, 1.5rem + 14vw, 15rem);
+
+  /* Spacing (4px base) */
+  --s1: 0.25rem;
+  --s2: 0.5rem;
+  --s3: 0.75rem;
+  --s4: 1rem;
+  --s5: 1.5rem;
+  --s6: 2rem;
+  --s7: 3rem;
+  --s8: 4.5rem;
+  --s9: 7rem;
+  --s10: 11rem;
+
+  /* Layout grid */
+  --gutter: clamp(1.25rem, 3vw, 3rem);
+  --max: 1680px;
+
+  /* Borders */
+  --hair: 1px solid var(--bone-faint);
+
+  /* Motion standards */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+  --t-fast: 0.25s;
+  --t-med: 0.7s;
+  --t-slow: 1.4s;
+
+  /* Layers */
+  --z-scene: 0;
+  --z-main: 1;
+  --z-vine: 40;
+  --z-ui: 50;
+  --z-transition: 80;
+  --z-preloader: 90;
+  --z-cursor: 100;
+}
+
+/* Breakpoints used in JS + CSS:  640 (phone)  1024 (tablet)  1440 (desktop) */

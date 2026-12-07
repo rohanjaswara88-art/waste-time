@@ -1,0 +1,171 @@
+/* shared light surface: warm paper with a whisper of grain */
+.paper {
+  position: relative;
+  background:
+    radial-gradient(90% 70% at 50% 108%, var(--paper-2) 0%, transparent 70%),
+    var(--paper);
+  color: var(--paper-ink);
+}
+.paper::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.05  0 0 0 0 0.05  0 0 0 0 0.04  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+.hero {
+  position: relative;
+  height: 100svh;
+  min-height: 620px;
+  overflow: clip;
+}
+
+/* the wordmark: huge, behind the watch */
+.hero__word {
+  position: absolute;
+  z-index: 1;
+  top: clamp(4.6rem, 12svh, 8.5rem);
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: clamp(3.6rem, 17.4vw, 26rem);
+  text-transform: uppercase;
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  color: var(--paper-ink);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.hero__word div {
+  text-align: center !important; /* SplitText sets start-alignment on its line wrappers */
+}
+.hero__w {
+  display: inline-block;
+}
+.hero__w + .hero__w {
+  margin-left: 0.2em;
+}
+
+/* the object: a square stage, bottom-anchored so it climbs into the wordmark */
+.hero__stage {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: -9svh;
+  width: min(104vw, 112svh);
+  aspect-ratio: 1;
+  translate: -50% 0;
+}
+.hero__stage .halftone-reveal {
+  position: absolute;
+  inset: 0;
+}
+.hero__hud {
+  position: absolute;
+  inset: 4%;
+  pointer-events: none;
+}
+.hero__hud svg {
+  width: 100%;
+  height: 100%;
+  animation: hud-spin 90s linear infinite;
+}
+.hud__ring {
+  fill: none;
+  stroke: var(--paper-faint);
+  stroke-width: 0.25;
+}
+.hud__dash {
+  fill: none;
+  stroke: var(--lime-deep);
+  stroke-width: 0.35;
+  stroke-dasharray: 0.8 2.2;
+}
+.hud__tick {
+  stroke: var(--paper-ink);
+  stroke-width: 0.18;
+  opacity: 0.45;
+}
+.hud__tick--long {
+  stroke-width: 0.35;
+  opacity: 0.9;
+}
+.hud__bead {
+  fill: var(--lime);
+  stroke: var(--paper-ink);
+  stroke-width: 0.35;
+}
+@keyframes hud-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero__foot {
+  position: absolute;
+  z-index: 4;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: clamp(1.25rem, 5svh, 3rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--s6);
+  pointer-events: none;
+}
+.hero__left {
+  display: grid;
+  gap: var(--s3);
+  max-width: 17rem;
+}
+.hero__tag {
+  font-size: clamp(1.15rem, 0.9rem + 0.8vw, 1.6rem);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  font-family: var(--font-display);
+}
+.hero__dotline {
+  display: block;
+  height: 3px;
+  background-image: radial-gradient(circle, var(--paper-ink) 1px, transparent 1.4px);
+  background-size: 6px 3px;
+  opacity: 0.55;
+}
+/* the lime disc: the one saturated thing on the page */
+.hero__disc {
+  position: absolute;
+  z-index: 5;
+  right: clamp(1.25rem, 7vw, 8rem);
+  bottom: clamp(7rem, 24svh, 16rem);
+}
+@media (max-width: 760px) {
+  .hero__word {
+    top: clamp(5.2rem, 13svh, 7rem);
+    font-size: clamp(4.6rem, 27vw, 9rem);
+    white-space: normal;
+  }
+  .hero__w {
+    display: block;
+  }
+  .hero__w + .hero__w {
+    margin-left: 0;
+  }
+  .hero__stage {
+    width: 124vw;
+    bottom: 6svh;
+  }
+  .hero__disc {
+    right: 1rem;
+    bottom: clamp(5.5rem, 16svh, 9rem);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__hud svg {
+    animation: none;
+  }
+}

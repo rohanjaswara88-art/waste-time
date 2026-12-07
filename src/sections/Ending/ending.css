@@ -1,0 +1,138 @@
+/* the finale: a softened lime surface with coal type, the only time the page goes all-in on its colour */
+.ending {
+  position: relative;
+  min-height: 100svh;
+  background: color-mix(in oklab, var(--lime) 74%, var(--paper));
+  color: var(--on-lime);
+  overflow: clip;
+}
+.ending__dome {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 50% at 80% 0%, rgba(255, 255, 255, 0.5) 0%, transparent 70%),
+    radial-gradient(70% 60% at 0% 100%, rgba(80, 110, 10, 0.28) 0%, transparent 70%);
+}
+
+.ending__content {
+  position: relative;
+  display: grid;
+  gap: var(--s9);
+  max-width: var(--max);
+  margin-inline: auto;
+  padding: var(--s10) max(var(--gutter), 56px) var(--s9) var(--gutter);
+}
+.ending__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--s8);
+  align-items: start;
+}
+
+.ending__title {
+  font-size: clamp(3rem, 1rem + 6.2vw, 8.4rem);
+  max-width: 100%; /* the italic word is wider than 7ch; the split mask would clip it */
+  text-transform: uppercase;
+  line-height: 0.84;
+  position: sticky;
+  top: 18vh;
+}
+.ending__title em {
+  text-transform: none;
+}
+
+.ending__says {
+  display: grid;
+  gap: var(--s7);
+  padding-top: 0.6rem;
+}
+.ending__say {
+  display: grid;
+  gap: var(--s4);
+}
+.ending__rule {
+  display: block;
+  height: 2px;
+  background: var(--on-lime);
+}
+.ending__text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.7rem, 1rem + 1.9vw, 3.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+/* on the lime page the marker is coal with lime type */
+.ending .mark {
+  color: var(--lime);
+}
+.ending .mark::before {
+  background: var(--on-lime);
+}
+
+.ending__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ending__chip {
+  padding: 0.55em 1.05em;
+  border: 2px solid var(--on-lime);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(0.95rem, 0.85rem + 0.4vw, 1.2rem);
+  letter-spacing: -0.02em;
+  cursor: default;
+  /* no transform transition here: GSAP animates the transform and must read clean start values */
+  transition:
+    background 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ending__chip:hover {
+  background: var(--on-lime);
+  color: var(--lime);
+}
+
+.ending__joke {
+  font-size: clamp(1.9rem, 1rem + 2.6vw, 3.6rem);
+  line-height: 1.02;
+  max-width: 26ch;
+  min-height: 3.1em;
+  letter-spacing: -0.04em;
+}
+
+.ending__cta {
+  justify-self: start;
+}
+.ending__btn.mag--solid .mag__inner {
+  padding: 1.5rem 3rem;
+  font-size: var(--fs-small);
+  background: var(--on-lime);
+  color: var(--lime);
+}
+.ending__btn.mag--solid .mag__inner::before {
+  background: var(--paper);
+}
+.ending__btn.mag--solid:hover .mag__inner {
+  color: var(--on-lime);
+}
+
+@media (max-width: 1024px) {
+  .ending__grid {
+    grid-template-columns: 1fr;
+    gap: var(--s7);
+  }
+  .ending__title {
+    position: static;
+    max-width: 100%;
+  }
+  .ending__joke {
+    min-height: 0;
+  }
+}
+

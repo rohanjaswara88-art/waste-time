@@ -1,0 +1,43 @@
+/* one long pen line: starts at the top of the page, wanders left and right, and only grows as you scroll */
+.pen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-vine);
+  pointer-events: none;
+  --pen: #0c0d0c;
+}
+.pen--dark {
+  --pen: var(--lime);
+}
+.pen svg {
+  display: block;
+  overflow: hidden;
+}
+.pen__path {
+  fill: none;
+  stroke: var(--pen);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.5s ease;
+}
+.pen__path--main {
+  stroke-width: 4.5;
+}
+.pen__path--sketch {
+  stroke-width: 1.6;
+  opacity: 0.75;
+}
+@media (max-width: 760px) {
+  .pen__path--main {
+    stroke-width: 3.2;
+  }
+  .pen__path--sketch {
+    stroke-width: 1.2;
+  }
+}
+@media print {
+  .pen {
+    display: none;
+  }
+}
+
